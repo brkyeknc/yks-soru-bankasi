@@ -1,0 +1,57 @@
+﻿@import "tailwindcss";
+
+@page {
+  size: A4 portrait;
+  margin: 10mm 9mm 11mm 9mm;
+}
+
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #111827;
+}
+
+.booklet-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6mm;
+  align-items: start;
+  position: relative;
+}
+
+.booklet-grid-2col::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0.4pt;
+  background: #cbd5e1;
+  transform: translateX(-0.2pt);
+}
+
+.print-break-avoid {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    width: 100% !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .booklet-grid-2col::before {
+    background: #94a3b8;
+  }
+}
