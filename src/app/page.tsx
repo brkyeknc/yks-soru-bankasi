@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -424,7 +424,6 @@ export default function HomePage() {
           <input
             type="file"
             accept="image/*"
-            capture="environment"
             onChange={(e) => handleFilePick(e, "q")}
           />
           {qImg && <span className="text-emerald-400 block mt-1">Hazır</span>}
@@ -435,7 +434,6 @@ export default function HomePage() {
           <input
             type="file"
             accept="image/*"
-            capture="environment"
             onChange={(e) => handleFilePick(e, "s")}
           />
           {sImg && <span className="text-emerald-400 block mt-1">Hazır</span>}
